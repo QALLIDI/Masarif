@@ -75,26 +75,62 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** Copie des données dans le stockage interne de l'app : Android la sauvegarde dans Google Drive. */
+        @JavascriptInterface
+        public void persist(String json) {
+            try {
+                File tmp = new File(getFilesDir(), "masarif.json.tmp");
+                try (FileOutputStream os = new FileOutputStream(tmp)) { os.write(json.getBytes(StandardCharsets.UTF_8)); }
+                File dst = new File(getFilesDir(), "masarif.json");
+                if (!tmp.renameTo(dst)) { dst.delete(); tmp.renameTo(dst); }
+                new android.app.backup.BackupManager(MainActivity.this).dataChanged();
+            } catch (Exception ignored) { }
+        }
+
+        @JavascriptInterface
+        public String loadSaved() {
+            try {
+                File f = new File(getFilesDir(), "masarif.json");
+                if (!f.exists()) return "";
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                    byte[] buf = new byte[8192]; int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                return new String(out.toByteArray(), StandardCharsets.UTF_8);
+            } catch (Exception e) { return ""; }
+        }
+
         @JavascriptInterface
         public void saveBackup(String json) {
             String name = "masarif-" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
-            try {
-                byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues cv = new ContentValues();
-                    cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
-                    cv.put(MediaStore.Downloads.MIME_TYPE, "application/json");
-                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                    try (OutputStream os = getContentResolver().openOutputStream(uri)) { os.write(bytes); }
-                } else {
-                    File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                    dir.mkdirs();
-                    try (FileOutputStream os = new FileOutputStream(new File(dir, name))) { os.write(bytes); }
-                }
-                toast("تم حفظ النسخة في التنزيلات: " + name);
-            } catch (Exception e) {
-                toast("تعذّر حفظ النسخة الاحتياطية");
+            saveToDownloads(name, json.getBytes(StandardCharsets.UTF_8), "application/json",
+                    "تم حفظ النسخة في التنزيلات: " + name);
+        }
+
+        @JavascriptInterface
+        public void saveFileBase64(String name, String base64, String mime) {
+            byte[] bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+            saveToDownloads(name, bytes, mime, "تم حفظ ملف Excel في التنزيلات: " + name);
+        }
+    }
+
+    private void saveToDownloads(String name, byte[] bytes, String mime, String okMsg) {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                cv.put(MediaStore.Downloads.MIME_TYPE, mime);
+                Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                try (OutputStream os = getContentResolver().openOutputStream(uri)) { os.write(bytes); }
+            } else {
+                File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                dir.mkdirs();
+                try (FileOutputStream os = new FileOutputStream(new File(dir, name))) { os.write(bytes); }
             }
+            toast(okMsg);
+        } catch (Exception e) {
+            toast("تعذّر حفظ الملف");
         }
     }
 

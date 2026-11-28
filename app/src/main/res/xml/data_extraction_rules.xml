@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ : sauvegarde Google Drive + transfert vers un nouveau téléphone -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="masarif.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="masarif.json" />
+    </device-transfer>
+</data-extraction-rules>

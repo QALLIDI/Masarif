@@ -1,6 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône pour Android 7 (sans icône adaptative) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#0F766E" android:pathData="M34,38h40a4,4 0,0 1,4 4v26a4,4 0,0 1,-4 4H34a4,4 0,0 1,-4 -4V42a4,4 0,0 1,4 -4z"/>
-    <path android:fillColor="#0F766E" android:pathData="M30,46h48v6H30z"/>
-    <path android:fillColor="#0F766E" android:pathData="M60,58h12v6H60z"/>
+    android:width="48dp" android:height="48dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0F766E" android:pathData="M24,0 H84 A24,24 0 0,1 108,24 V84 A24,24 0 0,1 84,108 H24 A24,24 0 0,1 0,84 V24 A24,24 0 0,1 24,0 Z"/>
+    <group android:scaleX="0.9" android:scaleY="0.9" android:pivotX="54" android:pivotY="53">
+        <path android:fillColor="#FFFFFF" android:pathData="M30,26 Q30,20 36,20 H72 Q78,20 78,26 V86 L73.2,80 L68.4,86 L63.6,80 L58.8,86 L54.0,80 L49.2,86 L44.4,80 L39.6,86 L34.8,80 L30.0,86 Z"/>
+        <path android:strokeColor="#0F766E" android:strokeWidth="9" android:fillColor="#00000000" android:pathData="M57,30 A11,11 0 1,1 56.99,30 Z"/>
+        <path android:strokeColor="#0F766E" android:strokeWidth="9" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M47,47 C42,56 42,64 45,71"/>
+        <path android:fillColor="#F59E0B" android:pathData="M57.5,62 H66.5 A2.5,2.5 0 0,1 66.5,67 H57.5 A2.5,2.5 0 0,1 57.5,62 Z"/>
+        <path android:fillColor="#99D5CD" android:pathData="M57.5,70 H61.5 A2.5,2.5 0 0,1 61.5,75 H57.5 A2.5,2.5 0 0,1 57.5,70 Z"/>
+    </group>
 </vector>
