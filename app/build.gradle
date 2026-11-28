@@ -1,17 +1,37 @@
 plugins { id 'com.android.application' }
+
 android {
     namespace 'ma.masarif'
-    compileSdk 34
+    compileSdk 36
+
     defaultConfig {
-        applicationId "ma.masarif"
+        applicationId "ma.qallidi.masarif"
         minSdk 24
-        targetSdk 34
-        versionCode 11
-        versionName "2.0"
+        targetSdk 36
+        versionCode 12
+        versionName "2.1"
     }
+
+    // Signature de la version Google Play : lue depuis les secrets GitHub (jamais dans le dépôt)
+    def ksFile = System.getenv("MASARIF_KEYSTORE_FILE")
+    signingConfigs {
+        if (ksFile) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv("MASARIF_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("MASARIF_KEY_ALIAS")
+                keyPassword System.getenv("MASARIF_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (ksFile) signingConfig signingConfigs.release
+        }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
